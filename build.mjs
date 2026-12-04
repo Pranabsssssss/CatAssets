@@ -115,3 +115,7 @@ const page = `<!doctype html>
 </html>`;
 
 await writeFile(path.join(output, 'index.html'), page);
+await writeFile(
+  path.join(output, '_routes.json'),
+  JSON.stringify({ version: 1, include: ['/*'], exclude: [] }),
+);
