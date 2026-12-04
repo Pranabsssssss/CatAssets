@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const output = path.join(root, 'dist');
-const privateFiles = new Set(['README.md', 'build.mjs', '_redirects', 'index.html']);
+const privateFiles = new Set(['README.md', 'build.mjs', 'index.html']);
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
@@ -115,4 +115,3 @@ const page = `<!doctype html>
 </html>`;
 
 await writeFile(path.join(output, 'index.html'), page);
-await cp(path.join(root, '_redirects'), path.join(output, '_redirects'));

@@ -7,5 +7,5 @@ Cloudflare Pages settings:
 - Build command: `node build.mjs`
 - Build output directory: `dist`
 
-Root-level files are published as `https://assets.catstate.xyz/<filename>`. Unknown paths redirect to `https://catstate.xyz`.
+Root-level files are published as `https://assets.catstate.xyz/<filename>`. The Pages Function passes existing files through and redirects only unknown paths to `https://catstate.xyz`.
 
