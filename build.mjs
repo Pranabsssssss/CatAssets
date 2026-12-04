@@ -115,6 +115,18 @@ const page = `<!doctype html>
 </html>`;
 
 await writeFile(path.join(output, 'index.html'), page);
+await writeFile(path.join(output, '404.html'), `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redirecting to CatState</title>
+</head>
+<body>
+  <p>Taking you to <a href="https://catstate.xyz">catstate.xyz</a>.</p>
+  <script>window.location.replace('https://catstate.xyz');</script>
+</body>
+</html>`);
 await writeFile(
   path.join(output, '_routes.json'),
   JSON.stringify({ version: 1, include: ['/*'], exclude: [] }),
